@@ -2490,6 +2490,31 @@ a.coords__value:hover {
     border-left: 0;
     border-top: 1px solid #e2e0d8;
   }
+  /* "Postuler avant le…" et "Voir l'offre" sur la même ligne */
+  .job-card__side {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .job-card__deadline {
+    justify-content: flex-start;
+    gap: 10px;
+  }
+  .job-card__deadline div {
+    text-align: left;
+  }
+  .job-card__deadline span {
+    font-size: 12.5px;
+  }
+  .job-card__deadline strong {
+    font-size: 13.5px;
+  }
+  .job-card__cta {
+    align-self: center;
+    flex-shrink: 0;
+    margin-left: auto;
+  }
   .formations__grid {
     grid-template-columns: 1fr 1fr;
   }
