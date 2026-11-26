@@ -3,15 +3,8 @@ import { Link, NavLink } from 'react-router-dom'
 import { BRAND, CITIES, FOOTER_COLUMNS, mapsDirections, SLOGAN } from '../data'
 import BackToTop from './BackToTop'
 import { Flag, Logo } from './Brand'
-import { ArrowRight, ArrowUp, Facebook, Instagram, Linkedin, PhoneFilled, Pin, Tiktok, Youtube } from './Icons'
-
-const SOCIALS = [
-  { label: 'Facebook', Icon: Facebook },
-  { label: 'Instagram', Icon: Instagram },
-  { label: 'LinkedIn', Icon: Linkedin },
-  { label: 'YouTube', Icon: Youtube },
-  { label: 'TikTok', Icon: Tiktok },
-]
+import { ArrowRight, ArrowUp, PhoneFilled, Pin } from './Icons'
+import Socials from './Socials'
 
 export default function Footer() {
   const slotRef = useRef(null)
@@ -22,36 +15,29 @@ export default function Footer() {
           <div className="footer__brand">
             <Logo />
             <p>Assistance et accompagnement des personnes vivant seules au Togo. {SLOGAN}.</p>
-            <div className="footer__socials">
-              {SOCIALS.map(({ label, Icon }) => (
-                <a key={label} href="#" aria-label={label}>
-                  <Icon size={13} />
-                </a>
-              ))}
-            </div>
+            <Socials />
           </div>
           {FOOTER_COLUMNS.map((col) => (
             <div key={col.title} className="footer__col">
               <h4 className="eyebrow eyebrow--lime">{col.title}</h4>
               <ul>
-                {col.links.map((l) =>
-                  typeof l === 'string' ? (
-                    <li key={l}>
-                      <a href="#">{l}</a>
-                    </li>
-                  ) : (
-                    <li key={l.label}>
-                      {/* les ancres de l'accueil (/#…) ne sont jamais "actives" */}
-                      {l.to.startsWith('/#') ? (
-                        <Link to={l.to}>{l.label}</Link>
-                      ) : (
-                        <NavLink to={l.to} end>
-                          {l.label}
-                        </NavLink>
-                      )}
-                    </li>
-                  ),
-                )}
+                {col.links.map((l) => (
+                  <li key={l.label}>
+                    {l.href ? (
+                      // site externe : nouvel onglet
+                      <a href={l.href} target="_blank" rel="noopener noreferrer">
+                        {l.label}
+                      </a>
+                    ) : l.plain || l.to.startsWith('/#') ? (
+                      // lien interne qui ne doit pas s'afficher "actif"
+                      <Link to={l.to}>{l.label}</Link>
+                    ) : (
+                      <NavLink to={l.to} end>
+                        {l.label}
+                      </NavLink>
+                    )}
+                  </li>
+                ))}
               </ul>
             </div>
           ))}

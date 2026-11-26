@@ -7,6 +7,16 @@
 export const BRAND = 'Solo Assistance'
 export const SLOGAN = 'Briser la solitude, renforcer le lien'
 
+/* Transforme un titre en adresse lisible : "Santé : le suivi" -> "sante-le-suivi" */
+export const slugify = (str) =>
+  str
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[’']/g, '-')
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '')
+
 export const mapsEmbed = (q) => `https://maps.google.com/maps?q=${encodeURIComponent(q)}&z=13&output=embed`
 export const mapsDirections = (q) => `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(q)}`
 
@@ -26,6 +36,9 @@ export const NAV_LINKS = [
   { label: 'Recrutement', to: '/emplois' },
 ]
 export const NAV_CTA = { label: 'Être rappelé', to: '/contact' }
+
+/* Réseaux sociaux — renseigner les adresses des vraies pages (laisser vide tant qu'elles n'existent pas) */
+export const SOCIAL_LINKS = { facebook: '', instagram: '', linkedin: '', youtube: '', tiktok: '' }
 
 /* Villes d'intervention (plan opérationnel : pilote à Lomé, puis Aného et Kara).
    `flag` = drapeau affiché, `city` = ligne d'info, `map` = adresse pour Google Maps. */
@@ -211,14 +224,18 @@ export const FOOTER_COLUMNS = [
     title: 'Ressources',
     links: [
       { label: 'Documents', to: '/documents' },
-      'Guides pratiques',
-      'Conditions d’abonnement',
+      { label: 'Guides pratiques', to: '/documents', plain: true },
+      { label: 'Conditions d’abonnement', to: '/documents', plain: true },
       { label: 'Liens utiles', to: '/documents#liens-utiles' },
     ],
   },
   {
     title: 'Liens utiles',
-    links: ['Ministère de la Santé', 'INAM (assurance maladie)', 'CNSS Togo'],
+    links: [
+      { label: 'Ministère de la Santé', href: 'https://sante.gouv.tg' },
+      { label: 'INAM (assurance maladie)', href: 'https://inam.tg' },
+      { label: 'CNSS Togo', href: 'https://cnss.tg' },
+    ],
   },
 ]
 
@@ -379,6 +396,9 @@ export const ARTICLES = [
     text: 'Avec des responsables religieux partenaires, nous proposons un accompagnement respectueux des convictions de chacun.',
   },
 ]
+// chaque article a une adresse : /actualites/<slug>
+ARTICLES.forEach((a) => (a.slug = slugify(a.title)))
+
 
 /* ---------- Documents ---------- */
 export const DOC_CATEGORIES = [

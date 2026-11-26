@@ -40,7 +40,7 @@ function MobileMenu({ open, onClose }) {
           <NavLink
             key={l.label}
             to={l.to}
-            end
+            end={l.to === '/'}
             onClick={onClose}
             tabIndex={open ? 0 : -1}
             style={{ transitionDelay: open ? `${80 + i * 45}ms` : '0ms' }}
@@ -87,7 +87,7 @@ export default function Navbar() {
       <nav className="navbar__links">
         {NAV_LINKS.map((l) =>
           isRoute(l.to) ? (
-            <NavLink key={l.label} to={l.to} end className={({ isActive }) => `navbar__link ${isActive ? 'is-active' : ''}`}>
+            <NavLink key={l.label} to={l.to} end={l.to === '/'} className={({ isActive }) => `navbar__link ${isActive ? 'is-active' : ''}`}>
               {l.label}
             </NavLink>
           ) : (

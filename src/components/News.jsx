@@ -1,4 +1,6 @@
-import { NEWS } from '../data'
+import { Link } from 'react-router-dom'
+import { NEWS, slugify } from '../data'
+import { sharePage } from './share'
 import { SectionHead } from './Formations'
 import { ArrowRight, Share } from './Icons'
 
@@ -11,16 +13,17 @@ function Meta({ item }) {
   )
 }
 
-function Actions() {
+function Actions({ item }) {
+  const to = `/actualites/${slugify(item.title)}`
   return (
     <div className="news-actions">
-      <a href="#" className="news-actions__read">
+      <Link to={to} className="news-actions__read">
         Lire l'article
         <span className="round-btn">
           <ArrowRight size={13} />
         </span>
-      </a>
-      <button className="share-btn" aria-label="Partager">
+      </Link>
+      <button className="share-btn" aria-label="Partager" onClick={() => sharePage(item.title, to)}>
         <Share size={12} />
       </button>
     </div>
@@ -48,7 +51,7 @@ export default function News() {
               <Meta item={main} />
               <h3>{main.title}</h3>
               <p>{main.text}</p>
-              <Actions />
+              <Actions item={main} />
             </div>
           </article>
           <div className="news__side">
@@ -61,7 +64,7 @@ export default function News() {
                   <Meta item={n} />
                   <h3>{n.title}</h3>
                   <p>{n.text}</p>
-                  <Actions />
+                  <Actions item={n} />
                 </div>
               </article>
             ))}

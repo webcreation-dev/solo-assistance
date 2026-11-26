@@ -2,45 +2,11 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { ARTICLE_THEMES, ARTICLES, CITIES } from '../data'
 import Contact from '../components/Contact'
 import { Chips, normalize, SearchBar, Select } from '../components/Filters'
-import { ArrowRight, Share } from '../components/Icons'
+import ArticleCard from '../components/ArticleCard'
+import { ArrowRight } from '../components/Icons'
 import PageHero from '../components/PageHero'
 
 const PER_PAGE = 9
-
-function ArticleCard({ a }) {
-  return (
-    <article className="article-card">
-      <a href="#" className="article-card__img">
-        <img src={a.image} alt="" loading="lazy" />
-      </a>
-      <div className="article-card__body">
-        <div className="news-meta">
-          <span className="news-meta__cat">{a.category}</span>
-          <span className="news-meta__date">{a.date}</span>
-        </div>
-        <h2>
-          <a href="#">{a.title}</a>
-        </h2>
-        <p>{a.text}</p>
-        <div className="news-actions">
-          <a href="#" className="news-actions__read">
-            Lire l'article
-            <span className="round-btn">
-              <ArrowRight size={13} />
-            </span>
-          </a>
-          <button
-            className="share-btn"
-            aria-label="Partager"
-            onClick={() => navigator.share?.({ title: a.title, url: window.location.href }).catch(() => {})}
-          >
-            <Share size={12} />
-          </button>
-        </div>
-      </div>
-    </article>
-  )
-}
 
 export default function NewsPage() {
   const [query, setQuery] = useState('')

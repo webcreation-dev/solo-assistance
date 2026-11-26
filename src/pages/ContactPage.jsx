@@ -1,16 +1,10 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
+import { useSearchParams } from 'react-router-dom'
 import { CITIES, CONTACT, mapsDirections, mapsEmbed } from '../data'
 import { Flag } from '../components/Brand'
-import { ArrowRight, Facebook, Instagram, Linkedin, Mail, Phone, PhoneFilled, Pin, Tiktok, Youtube } from '../components/Icons'
+import { ArrowRight, Mail, Phone, PhoneFilled, Pin } from '../components/Icons'
+import Socials from '../components/Socials'
 import PageHero from '../components/PageHero'
-
-const SOCIALS = [
-  { label: 'Facebook', Icon: Facebook },
-  { label: 'Instagram', Icon: Instagram },
-  { label: 'LinkedIn', Icon: Linkedin },
-  { label: 'YouTube', Icon: Youtube },
-  { label: 'TikTok', Icon: Tiktok },
-]
 
 const EMPTY = { name: '', email: '', phone: '', branch: '', subject: '', message: '', consent: false }
 
@@ -38,7 +32,13 @@ function Field({ label, required, error, children }) {
 }
 
 function ContactForm() {
-  const [values, setValues] = useState(EMPTY)
+  const [params] = useSearchParams()
+  const presetSubject = params.get('sujet') ?? ''
+  const [values, setValues] = useState({ ...EMPTY, subject: presetSubject })
+  // ex. depuis une offre d'emploi : /contact?sujet=Candidature… → l'objet est déjà rempli
+  useEffect(() => {
+    if (presetSubject) setValues((v) => ({ ...v, subject: presetSubject }))
+  }, [presetSubject])
   const [errors, setErrors] = useState({})
   const [sent, setSent] = useState(false)
 
@@ -174,13 +174,7 @@ function Coordinates() {
         </li>
       </ul>
       <span className="coords__label coords__follow">Suivez-nous</span>
-      <div className="footer__socials">
-        {SOCIALS.map(({ label, Icon }) => (
-          <a key={label} href="#" aria-label={label}>
-            <Icon size={14} />
-          </a>
-        ))}
-      </div>
+      <Socials size={14} />
     </aside>
   )
 }

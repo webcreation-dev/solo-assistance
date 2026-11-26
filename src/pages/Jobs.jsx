@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react'
+import { Link } from 'react-router-dom'
 import { CITIES, JOB_CONTRACTS, JOB_DOMAINS, JOBS } from '../data'
 import { Flag } from '../components/Brand'
 import { Chips, normalize, SearchBar, Select } from '../components/Filters'
@@ -6,6 +7,8 @@ import { ArrowRight, Briefcase, Calendar, Clock } from '../components/Icons'
 import PageHero from '../components/PageHero'
 
 function JobCard({ job }) {
+  // Pas encore de page de détail : on ouvre le formulaire de contact avec l'objet pré-rempli
+  const apply = `/contact?sujet=${encodeURIComponent(`Candidature : ${job.title} (Réf. ${job.ref})`)}`
   return (
     <article className="job-card">
       <div className="job-card__main">
@@ -14,7 +17,7 @@ function JobCard({ job }) {
           <span className="job-card__ref">Réf. {job.ref}</span>
         </div>
         <h2 className="job-card__title">
-          <a href="#">{job.title}</a>
+          <Link to={apply}>{job.title}</Link>
         </h2>
         <p className="job-card__sector">Mission : {job.sector}</p>
         <ul className="job-card__meta">
@@ -40,12 +43,12 @@ function JobCard({ job }) {
             </div>
           </div>
         )}
-        <a href="#" className="job-card__cta">
+        <Link to={apply} className="job-card__cta">
           Voir l'offre
           <span className="round-btn round-btn--lg">
             <ArrowRight size={15} />
           </span>
-        </a>
+        </Link>
       </div>
     </article>
   )

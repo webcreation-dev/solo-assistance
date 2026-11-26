@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from 'react'
+import { Link } from 'react-router-dom'
 import { CITIES, CONTACT, HERO_SLIDES } from '../data'
 import { Flag } from './Brand'
 import Navbar from './Navbar'
@@ -21,11 +22,11 @@ export function TopBar() {
         </div>
         <div className="topbar__group">
           {CITIES.map((c) => (
-            <a key={c.code} href="/contact" className="topbar__item topbar__country">
+            <Link key={c.code} to="/contact" className="topbar__item topbar__country">
               <Flag code={c.flag} width={17} height={12} /> {c.name}
-            </a>
+            </Link>
           ))}
-          <a href="#" className="topbar__item topbar__account">
+          <a href="#" className="topbar__item topbar__account" title="Bientôt disponible" onClick={(e) => e.preventDefault()}>
             <User size={13} /> Espace famille
           </a>
         </div>
