@@ -12,7 +12,7 @@ export default function Partners() {
         <div className="partners__track">
           {[...LOGOS, ...LOGOS].map((_, i) => (
             <div key={i} className="partners__logo">
-              <Logo variant="gray" compact />
+              <Logo variant="gray" compact tagline={false} />
             </div>
           ))}
         </div>

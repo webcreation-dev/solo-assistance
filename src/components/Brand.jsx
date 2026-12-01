@@ -1,4 +1,3 @@
-import { useId } from 'react'
 /* Drapeaux et logo Solo Assistance — dessinés en SVG pour rester nets à toute taille. */
 
 export function Flag({ code, width = 20, height = 14 }) {
@@ -34,66 +33,60 @@ export function Flag({ code, width = 20, height = 14 }) {
   )
 }
 
-const NAVY = '#0a3a7d'
-const GREEN = '#84bf21'
+export const BLUE = '#114ea5'
+export const GREEN = '#17bf6e'
 
-/* Symbole Solo Assistance : un cœur formé par une main (bleue) qui porte une personne (verte). */
+/* Symbole Solo Assistance : casque d'écoute (vert) autour d'une bulle de discussion (bleue). Il remplace le « O » de SOLO. */
 export function LogoMark({ size = 40, tone = 'color' }) {
-  const id = useId().replace(/:/g, '')
-  const b = tone === 'light' ? '#ffffff' : tone === 'gray' ? '#9a9ea5' : NAVY
   const g = tone === 'gray' ? '#c3c6ca' : GREEN
+  const bubble = tone === 'light' ? '#ffffff' : tone === 'gray' ? '#9a9ea5' : BLUE
+  const dots = tone === 'light' ? BLUE : '#ffffff'
   return (
-    <svg width={size} height={size * 0.88} viewBox="40 40 680 600" aria-hidden="true" className="logo__mark">
-      <defs>
-        {/* fente entre le pouce et les doigts (vraie transparence, quel que soit le fond) */}
-        <mask id={`${id}-hand`} maskUnits="userSpaceOnUse" x="0" y="0" width="760" height="680">
-          <rect width="760" height="680" fill="#fff" />
-          <path d="M392 524 C452 506 500 486 548 462" fill="none" stroke="#000" strokeWidth="11" strokeLinecap="round" />
-        </mask>
-      </defs>
-      {/* tête bleue */}
-      <circle cx="335" cy="118" r="64" fill={b} />
-      {/* moitié gauche du cœur qui se prolonge en main ouverte */}
+    <svg width={size} height={size} viewBox="0 0 64 64" aria-hidden="true" className="logo__mark">
+      {/* arceau */}
+      <path d="M11 33 A21 21 0 0 1 53 33" fill="none" stroke={g} strokeWidth="5" strokeLinecap="round" />
+      {/* écouteurs */}
+      <rect x="5" y="28" width="10" height="17" rx="5" fill={g} />
+      <rect x="49" y="28" width="10" height="17" rx="5" fill={g} />
+      {/* micro */}
+      <path d="M54 44 C54 53 47 57 38 57" fill="none" stroke={g} strokeWidth="3.5" strokeLinecap="round" />
+      <rect x="31" y="54" width="9" height="6" rx="3" fill={g} />
+      {/* bulle */}
       <path
-        fill={b}
-        mask={`url(#${id}-hand)`}
-        d="M388 288 C352 205 282 160 204 160 C118 160 58 222 60 298 C62 392 150 470 262 532 C338 574 420 596 500 568
-           C578 540 640 482 704 412 C690 398 668 402 650 414 C604 444 556 470 498 488 C522 472 540 450 524 438
-           C494 426 436 448 368 478 C334 492 300 502 268 506 C200 442 148 372 148 304 C148 250 194 218 256 222
-           C320 226 362 254 388 288 Z"
+        fill={bubble}
+        d="M32 21 C41.5 21 47 27 47 34 C47 41 41.5 47 32 47 C29.6 47 27.4 46.6 25.4 45.9 L18.5 49 L20.6 42.6 C18.3 40.4 17 37.4 17 34 C17 27 22.5 21 32 21 Z"
       />
-      {/* moitié droite du cœur (arc vert) */}
-      <path
-        fill={g}
-        d="M420 232 C474 164 566 146 626 186 C688 228 694 334 606 442 L572 446 C626 362 644 276 604 228
-           C564 186 486 192 420 232 Z"
-      />
-      {/* personne verte : tête + buste, dont le bas suit la courbe de la main */}
-      <circle cx="516" cy="272" r="50" fill={g} />
-      <path fill={g} d="M424 430 C426 372 468 336 518 336 C566 336 598 362 610 394 C560 404 500 416 424 430 Z" />
+      <circle cx="25.5" cy="34" r="2.4" fill={dots} />
+      <circle cx="32" cy="34" r="2.4" fill={dots} />
+      <circle cx="38.5" cy="34" r="2.4" fill={dots} />
     </svg>
   )
 }
 
 /**
- * Logo horizontal : symbole | SOLO / ASSISTANCE
- * variant: "light" (sur fond bleu : bleu remplacé par du blanc), "color" (sur fond clair), "gray" (bandeau partenaires)
+ * Logo : SOL[casque]ASSISTANCE + « A vos côtés, chez vous, chaque jour »
+ * variant: "light" (sur fond bleu : SOL en blanc), "color" (sur fond clair), "gray" (bandeau partenaires)
  */
-export function Logo({ variant = 'light', compact = false }) {
-  const text = variant === 'light' ? '#ffffff' : variant === 'gray' ? '#9a9ea5' : NAVY
+export function Logo({ variant = 'light', compact = false, tagline = true }) {
+  const text = variant === 'light' ? '#ffffff' : variant === 'gray' ? '#9a9ea5' : BLUE
   const green = variant === 'gray' ? '#c3c6ca' : GREEN
+  const tag = variant === 'light' ? 'rgba(255,255,255,0.85)' : variant === 'gray' ? '#a3a7ae' : '#3c5a8a'
   return (
     <span
       className={`logo logo--${variant} ${compact ? 'logo--compact' : ''}`}
-      style={{ '--logo-text': text, '--logo-green': green }}
+      style={{ '--logo-text': text, '--logo-green': green, '--logo-tag': tag }}
       aria-label="Solo Assistance"
     >
-      <LogoMark size={compact ? 50 : 80} tone={variant} />
-      <span className="logo__sep" aria-hidden="true" />
-      <span className="logo__words" aria-hidden="true">
-        <span className="logo__name">SOLO</span>
+      <span className="logo__line" aria-hidden="true">
+        <span className="logo__name">SOL</span>
+        <LogoMark size={compact ? 30 : 46} tone={variant} />
         <span className="logo__sub">ASSISTANCE</span>
       </span>
+      {tagline && (
+        <span className="logo__tag" aria-hidden="true">
+          A vos côtés, chez vous, chaque jour
+        </span>
+      )}
     </span>
   )
 }
