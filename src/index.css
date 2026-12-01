@@ -356,64 +356,46 @@ ol {
   height: 46px;
 }
 
-/* Logo : SOL[casque]ASSISTANCE + slogan */
+/* Logo officiel (image) — couleurs d'origine, badge blanc sur fond foncé */
 .logo {
   display: inline-flex;
-  flex-direction: column;
-  align-items: flex-start;
-  line-height: 1;
-}
-.logo__line {
-  display: inline-flex;
   align-items: center;
-  font-style: italic;
-  font-weight: 800;
-  font-size: 32px;
-  letter-spacing: 0.01em;
+  line-height: 0;
 }
-.logo__mark {
+.logo__img {
   display: block;
-  flex-shrink: 0;
-  width: 1.2em;
-  height: 1.2em;
-  margin: 0 1px 0 2px;
+  width: 230px;
+  height: auto;
 }
-.logo__name {
-  color: var(--logo-text);
+.logo--light {
+  padding: 10px 16px;
+  border-radius: 16px;
+  background: #ffffff;
+  box-shadow: 0 10px 24px -14px rgba(5, 25, 60, 0.55);
 }
-.logo__sub {
-  color: var(--logo-green);
+.logo--compact .logo__img {
+  width: 158px;
 }
-.logo__tag {
-  margin-top: 6px;
-  padding-left: 0.6em;
-  font-size: 11px;
-  font-weight: 500;
-  color: var(--logo-tag);
-  white-space: nowrap;
+.logo--compact.logo--light {
+  padding: 7px 12px;
+  border-radius: 13px;
 }
-.logo--compact .logo__line {
-  font-size: 21px;
-}
-.logo--compact .logo__tag {
-  margin-top: 4px;
-  font-size: 7.5px;
+.logo--gray .logo__img {
+  width: 190px;
+  filter: grayscale(1) contrast(0.8);
+  opacity: 0.7;
 }
 @media (max-width: 640px) {
-  .logo--compact .logo__line {
-    font-size: 16px;
+  .logo--compact .logo__img {
+    width: 128px;
   }
-  .logo--compact .logo__tag {
-    font-size: 6px;
-    margin-top: 3px;
+  .logo--compact.logo--light {
+    padding: 6px 10px;
   }
 }
 @media (max-width: 380px) {
-  .logo--compact .logo__line {
-    font-size: 14px;
-  }
-  .logo--compact .logo__tag {
-    display: none;
+  .logo--compact .logo__img {
+    width: 110px;
   }
 }
 

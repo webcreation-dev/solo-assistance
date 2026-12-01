@@ -33,60 +33,15 @@ export function Flag({ code, width = 20, height = 14 }) {
   )
 }
 
-export const BLUE = '#114ea5'
-export const GREEN = '#17bf6e'
-
-/* Symbole Solo Assistance : casque d'écoute (vert) autour d'une bulle de discussion (bleue). Il remplace le « O » de SOLO. */
-export function LogoMark({ size = 40, tone = 'color' }) {
-  const g = tone === 'gray' ? '#c3c6ca' : GREEN
-  const bubble = tone === 'light' ? '#ffffff' : tone === 'gray' ? '#9a9ea5' : BLUE
-  const dots = tone === 'light' ? BLUE : '#ffffff'
-  return (
-    <svg width={size} height={size} viewBox="0 0 64 64" aria-hidden="true" className="logo__mark">
-      {/* arceau */}
-      <path d="M11 33 A21 21 0 0 1 53 33" fill="none" stroke={g} strokeWidth="5" strokeLinecap="round" />
-      {/* écouteurs */}
-      <rect x="5" y="28" width="10" height="17" rx="5" fill={g} />
-      <rect x="49" y="28" width="10" height="17" rx="5" fill={g} />
-      {/* micro */}
-      <path d="M54 44 C54 53 47 57 38 57" fill="none" stroke={g} strokeWidth="3.5" strokeLinecap="round" />
-      <rect x="31" y="54" width="9" height="6" rx="3" fill={g} />
-      {/* bulle */}
-      <path
-        fill={bubble}
-        d="M32 21 C41.5 21 47 27 47 34 C47 41 41.5 47 32 47 C29.6 47 27.4 46.6 25.4 45.9 L18.5 49 L20.6 42.6 C18.3 40.4 17 37.4 17 34 C17 27 22.5 21 32 21 Z"
-      />
-      <circle cx="25.5" cy="34" r="2.4" fill={dots} />
-      <circle cx="32" cy="34" r="2.4" fill={dots} />
-      <circle cx="38.5" cy="34" r="2.4" fill={dots} />
-    </svg>
-  )
-}
-
 /**
- * Logo : SOL[casque]ASSISTANCE + « A vos côtés, chez vous, chaque jour »
- * variant: "light" (sur fond bleu : SOL en blanc), "color" (sur fond clair), "gray" (bandeau partenaires)
+ * Logo officiel Solo Assistance (image fournie, couleurs d'origine conservées).
+ * Sur fond foncé, il est posé sur un badge blanc pour rester intact et lisible.
+ * variant: "light" (fond foncé → badge blanc), "color" (fond clair, sans badge), "gray" (bandeau partenaires)
  */
-export function Logo({ variant = 'light', compact = false, tagline = true }) {
-  const text = variant === 'light' ? '#ffffff' : variant === 'gray' ? '#9a9ea5' : BLUE
-  const green = variant === 'gray' ? '#c3c6ca' : GREEN
-  const tag = variant === 'light' ? 'rgba(255,255,255,0.85)' : variant === 'gray' ? '#a3a7ae' : '#3c5a8a'
+export function Logo({ variant = 'light', compact = false }) {
   return (
-    <span
-      className={`logo logo--${variant} ${compact ? 'logo--compact' : ''}`}
-      style={{ '--logo-text': text, '--logo-green': green, '--logo-tag': tag }}
-      aria-label="Solo Assistance"
-    >
-      <span className="logo__line" aria-hidden="true">
-        <span className="logo__name">SOL</span>
-        <LogoMark size={compact ? 30 : 46} tone={variant} />
-        <span className="logo__sub">ASSISTANCE</span>
-      </span>
-      {tagline && (
-        <span className="logo__tag" aria-hidden="true">
-          A vos côtés, chez vous, chaque jour
-        </span>
-      )}
+    <span className={`logo logo--${variant} ${compact ? 'logo--compact' : ''}`}>
+      <img src="/images/logo-solo-assistance.png" alt="Solo Assistance" className="logo__img" width="413" height="89" />
     </span>
   )
 }
